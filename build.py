@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Builds the public privacy and support pages of the new apps from each app's marketing/site/*.txt.
+Output: this folder (GitHub Pages, repo vimal-tech-pm/app-help-pages, branch main)."""
+import html, os, re
+APPS = {'apron': ('Apron', '/home/vimal/ios-apps/50-tip-tracker/marketing/site', ['privacy', 'support']),
+        'burn-an-inch': ('Burn an Inch', '/home/vimal/ios-apps/51-construction-calc/marketing/site', ['privacy', 'support', 'about'])}
+TITLES = {'privacy': 'Privacy policy', 'support': 'Help and support', 'about': 'About your results'}
+CSS = "body{margin:0;background:#f7f5f0;color:#1c2126;font:17px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}main{max-width:680px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:19px;margin:32px 0 6px}p,li{margin:8px 0}.d{color:#5b646d;font-size:15px}nav{margin-top:40px;font-size:15px}nav a{margin-right:16px}a{color:#0b5cad}@media(prefers-color-scheme:dark){body{background:#121517;color:#eceef0}.d{color:#9aa3ab}a{color:#7db8f0}}"
+def link(s):
+    s = html.escape(s)
+    s = re.sub(r'([\w.]+@[\w.]+\.\w+)', r'<a href="mailto:\1">\1</a>', s)
+    return re.sub(r'\b(reportaproblem\.apple\.com)', r'<a href="https://\1">\1</a>', s)
+def page(app, name, kind, lines, kinds):
+    out, date, i, ul = [], '', 0, False
+    lines = [l.rstrip() for l in lines]
+    while i < len(lines):
+        l = lines[i]; nxt = lines[i + 1] if i + 1 < len(lines) else ''
+        if i == 0: i += 1; continue                      # the file's own title line
+        if l.startswith('Last updated'): date = l; i += 1; continue
+        if not l.strip() or set(l) <= {'-'}: i += 1; continue
+        head = (nxt and set(nxt) <= {'-'}) or (l.isupper() and len(l) < 60)
+        if ul and not l.startswith('- '): out.append('</ul>'); ul = False
+        if head: out.append(f'<h2>{html.escape(l.capitalize() if l.isupper() else l)}</h2>')
+        elif l.startswith('- '):
+            if not ul: out.append('<ul>'); ul = True
+            out.append(f'<li>{link(l[2:])}</li>')
+        else: out.append(f'<p>{link(l)}</p>')
+        i += 1
+    if ul: out.append('</ul>')
+    nav = ''.join(f'<a href="{k}.html">{TITLES[k]}</a>' for k in kinds if k != kind)
+    t = f'{name}: {TITLES[kind]}'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title><style>{CSS}</style></head><body><main><h1>{t}</h1><p class="d">{html.escape(date)}</p>{"".join(out)}<nav>{nav}</nav></main></body></html>\n'
+for slug, (name, src, kinds) in APPS.items():
+    os.makedirs(slug, exist_ok=True)
+    for k in kinds:
+        open(f'{slug}/{k}.html', 'w').write(page(slug, name, k, open(f'{src}/{k}.txt').read().split('\n'), kinds))
+    open(f'{slug}/index.html', 'w').write(open(f'{slug}/support.html').read())
+open('index.html', 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App help pages</title><style>' + CSS + '</style></head><body><main><h1>App help pages</h1><p><a href="apron/">Apron</a></p><p><a href="burn-an-inch/">Burn an Inch</a></p></main></body></html>\n')
+open('.nojekyll', 'w').write('')
