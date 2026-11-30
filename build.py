@@ -10,7 +10,8 @@ APPS = {'apron': ('Apron', '/home/vimal/ios-apps/50-tip-tracker/marketing/site',
         'shiftbrush': ('Shiftbrush', '/home/vimal/ios-apps/54-shift-calendar/marketing/site', ['privacy', 'support']),
         'topped-up': ('Topped Up', '/home/vimal/ios-apps/57-water-reminder/marketing/site', ['privacy', 'support']),
         'paceblok': ('Paceblok', '/home/vimal/ios-apps/56-interval-timer/marketing/site', ['privacy', 'support']),
-        'furdose': ('Furdose', '/home/vimal/ios-apps/60-pet-meds/marketing/site', ['privacy', 'support'])}
+        'furdose': ('Furdose', '/home/vimal/ios-apps/60-pet-meds/marketing/site', ['privacy', 'support']),
+        'yearleaf': ('Yearleaf', '/home/vimal/ios-apps/61-one-line-journal/marketing/site', ['privacy', 'support'])}
 TITLES = {'privacy': 'Privacy policy', 'support': 'Help and support', 'about': 'About your results'}
 CSS = "body{margin:0;background:#f7f5f0;color:#1c2126;font:17px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}main{max-width:680px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:19px;margin:32px 0 6px}p,li{margin:8px 0}.d{color:#5b646d;font-size:15px}nav{margin-top:40px;font-size:15px}nav a{margin-right:16px}a{color:#0b5cad}@media(prefers-color-scheme:dark){body{background:#121517;color:#eceef0}.d{color:#9aa3ab}a{color:#7db8f0}}"
 def link(s):
@@ -42,5 +43,5 @@ for slug, (name, src, kinds) in APPS.items():
     for k in kinds:
         open(f'{slug}/{k}.html', 'w').write(page(slug, name, k, open(f'{src}/{k}.txt').read().split('\n'), kinds))
     open(f'{slug}/index.html', 'w').write(open(f'{slug}/support.html').read())
-open('index.html', 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App help pages</title><style>' + CSS + '</style></head><body><main><h1>App help pages</h1><p><a href="apron/">Apron</a></p><p><a href="burn-an-inch/">Burn an Inch</a></p><p><a href="winner-stays/">Winner Stays</a></p><p><a href="lug-nut/">Lug Nut</a></p><p><a href="drip-list/">Drip List</a></p><p><a href="shiftbrush/">Shiftbrush</a></p><p><a href="topped-up/">Topped Up</a></p><p><a href="paceblok/">Paceblok</a></p><p><a href="furdose/">Furdose</a></p></main></body></html>\n')
+open('index.html', 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App help pages</title><style>' + CSS + '</style></head><body><main><h1>App help pages</h1><p><a href="apron/">Apron</a></p><p><a href="burn-an-inch/">Burn an Inch</a></p><p><a href="winner-stays/">Winner Stays</a></p><p><a href="lug-nut/">Lug Nut</a></p><p><a href="drip-list/">Drip List</a></p><p><a href="shiftbrush/">Shiftbrush</a></p><p><a href="topped-up/">Topped Up</a></p><p><a href="paceblok/">Paceblok</a></p><p><a href="furdose/">Furdose</a></p><p><a href="yearleaf/">Yearleaf</a></p></main></body></html>\n')
 open('.nojekyll', 'w').write('')
