@@ -25,7 +25,8 @@ APPS = {'apron': ('Apron', '/home/vimal/ios-apps/50-tip-tracker/marketing/site',
         'purlnook': ('Purlnook', '/home/vimal/ios-apps/70-row-counter/marketing/site', ['privacy', 'support']),
         'stowroll': ('Stowroll', '/home/vimal/ios-apps/73-home-inventory/marketing/site', ['privacy', 'support']),
         'dayknot': ('Dayknot', '/home/vimal/ios-apps/71-habit-tracker/marketing/site', ['privacy', 'support']),
-        'quirewick': ('Quirewick', '/home/vimal/ios-apps/72-book-tracker/marketing/site', ['privacy', 'support'])}
+        'quirewick': ('Quirewick', '/home/vimal/ios-apps/72-book-tracker/marketing/site', ['privacy', 'support']),
+        'chorepip': ('Chorepip', '/home/vimal/ios-apps/74-chore-chart/marketing/site', ['privacy', 'support'])}
 TITLES = {'privacy': 'Privacy policy', 'support': 'Help and support', 'about': 'About your results'}
 CSS = "body{margin:0;background:#f7f5f0;color:#1c2126;font:17px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}main{max-width:680px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:19px;margin:32px 0 6px}p,li{margin:8px 0}.d{color:#5b646d;font-size:15px}nav{margin-top:40px;font-size:15px}nav a{margin-right:16px}a{color:#0b5cad}@media(prefers-color-scheme:dark){body{background:#121517;color:#eceef0}.d{color:#9aa3ab}a{color:#7db8f0}}"
 def link(s):
